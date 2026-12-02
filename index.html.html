@@ -1,0 +1,379 @@
+<div id="app"></div>
+<style>
+#app{position:fixed;inset:0;z-index:999999;background:#E9E6F5;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#2D2A3E;display:flex;overflow:hidden;font-size:14px}
+#app *{box-sizing:border-box}
+#app h2,#app h3,#app p{margin:0}
+.pv{position:fixed;top:6px;left:50%;transform:translateX(-50%);z-index:5;background:#F6B800;color:#2D2A3E;padding:2px 12px;border-radius:999px;font-size:11px;font-weight:700}
+.sb{width:200px;flex-shrink:0;background:rgba(91,74,155,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;padding:20px 0 20px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto}
+.sb .lg{padding:4px 14px 18px;font-size:15px}
+.sb a{padding:10px 14px;border-radius:999px 0 0 999px;cursor:pointer;font-size:13px;opacity:.85;display:flex;gap:10px;transition:all .2s}
+.sb a:hover{opacity:1;transform:translateX(3px)}
+.sb a.on{background:#E9E6F5;color:#5B4A9B;font-weight:700;opacity:1}
+.sb .lo{margin-top:auto}
+.mn{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{background:#fff;margin:16px;border-radius:16px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 20px rgba(91,74,155,.08)}
+.av{width:34px;height:34px;border-radius:50%;background:#5B4A9B;color:#fff;display:grid;place-items:center;font-weight:700}
+.ct{flex:1;overflow:auto;padding:0 16px 100px}
+.cd{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 20px rgba(91,74,155,.08);margin-bottom:16px;transition:transform .2s}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:16px}
+.g4 .cd{margin:0;display:flex;gap:12px;align-items:center}
+.g4 .cd:hover{transform:translateY(-2px)}
+.ib{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px}
+.g4 small{display:block;color:#6B6880;font-size:12px}
+.g4 b{font-size:22px}
+.g2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.mu,.cd small{color:#6B6880}
+.bt{border:0;border-radius:999px;padding:8px 16px;background:#5B4A9B;color:#fff;cursor:pointer;font:600 13px inherit;font-family:inherit;transition:all .2s}
+.bt:hover{opacity:.9;transform:translateY(-1px)}
+.bt.ol{background:#fff;color:#2FB45A;border:1px solid #2FB45A}
+.bt.gr{background:#2FB45A}.bt.rd{background:#F28B82}
+.ic{border:0;background:none;cursor:pointer;font-size:15px}
+.tw{overflow-x:auto}
+.tb{width:100%;border-collapse:collapse;font-size:13px}
+.tb th{text-align:left;color:#6B6880;font-weight:600;padding:8px;border-bottom:1px solid #EEEDF5;white-space:nowrap}
+.tb td{padding:8px;border-bottom:1px solid #EEEDF5;vertical-align:top}
+.ac{white-space:nowrap}
+.em{text-align:center;color:#B5B3C4;padding:28px 8px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px}
+.cal b{color:#6B6880;font-weight:600}
+.cc{border-radius:12px;padding:4px 2px;background:#F6F5FB}
+.cc.td{background:#F6B800;color:#fff}
+.cc span{font-weight:700;display:block}.cc em{font-style:normal;font-size:9px;opacity:.7}
+.cc div{display:flex;gap:2px;justify-content:center;min-height:6px}
+.cc s{width:6px;height:6px;border-radius:50%}
+.lgd{display:flex;gap:12px;margin-top:10px;font-size:11px;color:#6B6880}
+.li{padding:8px 0;border-bottom:1px solid #EEEDF5;display:flex;justify-content:space-between;gap:8px}
+.li:last-child{border:0}
+.badge{padding:2px 10px;border-radius:8px;font-size:11px;font-weight:700;background:#F6B80033;color:#a87d00}
+.badge.ok{background:#2FB45A22;color:#1f8a44}.badge.no{background:#F28B8233;color:#c0504a}
+.hero{background:linear-gradient(135deg,#5B4A9B,#7d6bc0);color:#fff}
+.hero h2{font-size:26px}
+#app label{display:block;font-size:12px;font-weight:600;color:#6B6880;margin-bottom:10px}
+#app input,#app select{width:100%;margin-top:4px;padding:9px 12px;border:1px solid #E3E1EF;border-radius:10px;font:inherit;background:#fff;color:#2D2A3E}
+.ck{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0}
+.ck label{display:flex;align-items:center;gap:6px;margin:0}
+.ck input{width:auto;margin:0}
+.ov{position:fixed;inset:0;background:rgba(45,42,62,.45);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:20;padding:16px}
+.md{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.md h3{margin-bottom:12px}
+.rw{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.ts{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#2D2A3E;color:#fff;padding:10px 18px;border-radius:999px;z-index:30;font-size:13px}
+.ts.err{background:#c0504a}
+.lgw{flex:1;display:grid;place-items:center;padding:16px;overflow:auto}
+.gl{width:100%;max-width:380px;background:rgba(255,255,255,.7);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.8);text-align:center;display:flex;flex-direction:column;gap:10px}
+.gl .lgo{font-size:42px}
+.tabs{display:flex;background:#EEEDF5;border-radius:999px;padding:3px}
+.tabs button{flex:1;border:0;background:none;padding:7px;border-radius:999px;cursor:pointer;font:600 13px inherit;font-family:inherit}
+.tabs button.on{background:#5B4A9B;color:#fff}
+.qk{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.bn{display:none}
+@media(max-width:768px){
+.sb{display:none}
+.g2{grid-template-columns:1fr}
+.top{margin:10px}.ct{padding:0 10px 100px}
+.bn{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:10;gap:2px;overflow-x:auto;background:rgba(255,255,255,.75);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);border-radius:20px;padding:6px;box-shadow:0 8px 30px rgba(91,74,155,.25)}
+.bn a{flex:0 0 auto;min-width:62px;display:flex;flex-direction:column;align-items:center;font-size:10px;padding:6px 8px;border-radius:14px;color:#6B6880;cursor:pointer}
+.bn a span{font-size:18px}
+.bn a.on{background:#5B4A9B;color:#fff}
+}
+@media print{
+#app{position:absolute!important;height:auto!important;overflow:visible!important;background:#fff!important;display:block!important}
+.sb,.bn,.top,.noprint,.pv{display:none!important}
+.ct{overflow:visible!important;padding:0!important}
+.cd{box-shadow:none!important}
+}
+</style>
+<script type="module">
+// KONFIGURASI APLIKASI
+const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY agar mode preview & data dummy hilang dan terhubung 100% ke Supabase
+const SUPABASE_URL = "https://ievguynwhprefhqjmhwk.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_1h1aoCoU-ueQyppTTdtXfg_EgePYdfs";
+
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dObj=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=dObj(s);d.setDate(d.getDate()+n);return fmt(d)};
+const diff=(a,b)=>Math.round((dObj(b)-dObj(a))/864e5);
+const today=()=>fmt(new Date());
+const HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+const tgl=s=>s?HARI[dObj(s).getDay()]+', '+dObj(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'-';
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const SEQ={jadwal_imam:'malam_ke',jadwal_kultum:'hari_ke',jadwal_khutbah:'jumat_ke'};
+const LBL={jadwal_imam:'Imam',jadwal_kultum:'Kultum',jadwal_khutbah:'Khutbah'};
+const ROLE={jadwal_imam:'imam',jadwal_kultum:'penceramah',jadwal_khutbah:'khatib'};
+const TABLES=['pengaturan','petugas','jadwal_imam','jadwal_kultum','jadwal_khutbah','ketersediaan','tukar_jadwal','notifikasi'];
+
+// ===== LAPISAN DATA =====
+let sb=null;
+const mem={};
+if(IS_PREVIEW)Object.assign(mem,{
+ pengaturan:[{id:'p1',nama_masjid:'Masjid Al-Ikhlas',tahun_hijriah:1448,tanggal_mulai:'2027-02-08',jumlah_hari:30}],
+ petugas:[{id:'u1',nama:'Ust. Ahmad',username:'ahmad',password:'123',peran:'semua',no_hp:'0812000001',aktif:true},{id:'u2',nama:'Ust. Budi',username:'budi',password:'123',peran:'penceramah',no_hp:'',aktif:true}],
+ jadwal_imam:[{id:'i1',tanggal:'2027-02-08',malam_ke:1,sesi:'Tarawih',petugas_id:'u1',catatan:''}],
+ jadwal_kultum:[{id:'k1',tanggal:'2027-02-08',hari_ke:1,petugas_id:'u2',tema:'Keutamaan Ramadhan'}],
+ jadwal_khutbah:[{id:'h1',tanggal:'2027-02-12',jumat_ke:1,petugas_id:'u1',tema:'Menyambut Ramadhan'}],
+ ketersediaan:[],tukar_jadwal:[],
+ notifikasi:[{id:'n1',judul:'Selamat datang',isi:'Jadwal Ramadhan sedang disusun.',tanggal:'2027-02-01'}]
+});
+const db={
+ async list(t){if(IS_PREVIEW)return [...(mem[t]||[])];const {data,error}=await sb.from(t).select('*').order('created_at',{ascending:true});if(error)throw error;return data||[]},
+ async add(t,r){if(IS_PREVIEW){mem[t].push({id:'id'+Math.random().toString(36).slice(2,10),created_at:new Date().toISOString(),...r});return}const {error}=await sb.from(t).insert(r);if(error)throw error},
+ async addMany(t,rows){if(IS_PREVIEW){rows.forEach(r=>mem[t].push({id:'id'+Math.random().toString(36).slice(2,10),created_at:new Date().toISOString(),...r}));return}const {error}=await sb.from(t).insert(rows);if(error)throw error},
+ async upd(t,id,r){if(IS_PREVIEW){Object.assign(mem[t].find(x=>x.id===id),r);return}const {error}=await sb.from(t).update(r).eq('id',id);if(error)throw error},
+ async del(t,id){if(IS_PREVIEW){mem[t]=mem[t].filter(x=>x.id!==id);return}const {error}=await sb.from(t).delete().eq('id',id);if(error)throw error}
+};
+
+// ===== STATE =====
+let S={role:null,user:null,view:'',tab:'a',d:{}};
+const cfgP=()=>(S.d.pengaturan&&S.d.pengaturan[0])||{};
+const pName=id=>(S.d.petugas.find(p=>p.id===id)||{}).nama||'-';
+const pOpts=()=>S.d.petugas.filter(p=>p.aktif).map(p=>[p.id,p.nama]);
+const seq=(t,tg)=>{const st=cfgP().tanggal_mulai;if(!st)return null;if(t==='jadwal_khutbah'){let n=0;for(let d=st;diff(d,tg)>=0;d=addDays(d,1))if(dObj(d).getDay()===5)n++;return n}return diff(st,tg)+1};
+
+// ===== KONFIGURASI CRUD =====
+const CFG={
+ petugas:{t:'Data Petugas',f:[['nama','Nama','text',1],['username','Username','text',1],['password','Password','text',1],['peran','Peran','select',1,[['imam','Imam'],['khatib','Khatib'],['penceramah','Penceramah'],['semua','Semua peran']]],['no_hp','No. HP','text'],['aktif','Aktif','bool']],c:[['nama','Nama'],['username','Username'],['peran','Peran'],['no_hp','No. HP'],['aktif','Aktif',v=>v?'Ya':'Tidak']]},
+ jadwal_imam:{t:'Jadwal Imam (Tarawih/Witir)',f:[['tanggal','Tanggal','date',1],['sesi','Sesi','text'],['petugas_id','Imam','petugas',1],['catatan','Catatan','text']],c:[['tanggal','Tanggal',tgl],['malam_ke','Malam ke'],['sesi','Sesi'],['petugas_id','Imam',pName],['catatan','Catatan']]},
+ jadwal_kultum:{t:'Jadwal Kultum',f:[['tanggal','Tanggal','date',1],['petugas_id','Penceramah','petugas',1],['tema','Tema','text']],c:[['tanggal','Tanggal',tgl],['hari_ke','Hari ke'],['petugas_id','Penceramah',pName],['tema','Tema']]},
+ jadwal_khutbah:{t:'Jadwal Khutbah Jumat',f:[['tanggal','Tanggal (Jumat)','date',1],['petugas_id','Khatib','petugas',1],['tema','Tema','text']],c:[['tanggal','Tanggal',tgl],['jumat_ke','Jumat ke'],['petugas_id','Khatib',pName],['tema','Tema']]},
+ ketersediaan:{t:'Ketersediaan (Tanggal Berhalangan)',f:[['tanggal','Tanggal berhalangan','date',1],['alasan','Alasan','text']],c:[['tanggal','Tanggal',tgl],['alasan','Alasan']]},
+ notifikasi:{t:'Notifikasi',f:[['judul','Judul','text',1],['isi','Isi','text'],['tanggal','Tanggal','date']],c:[['judul','Judul'],['isi','Isi'],['tanggal','Tanggal',tgl]]}
+};
+const NA=[['dashboard','Dashboard','🏠'],['petugas','Petugas','👥'],['pengaturan','Pengaturan','⚙️'],['jadwal_imam','Imam','🕌'],['jadwal_kultum','Kultum','🎙️'],['jadwal_khutbah','Khutbah','📖'],['generator','Generator','✨'],['cetak','Cetak/Ekspor','🖨️'],['tukar','Tukar Jadwal','🔁']];
+const NU=[['u_home','Beranda','🏠'],['u_jadwal','Jadwal','📅'],['u_avail','Ketersediaan','🗓️'],['u_tukar','Tukar','🔁'],['u_profil','Profil','👤']];
+
+// ===== UI HELPER =====
+function toast(m,k){const e=document.createElement('div');e.className='ts '+(k||'');e.textContent=m;$('#app').appendChild(e);setTimeout(()=>e.remove(),2600)}
+function openForm(title,F,row,save){
+ const h=F.map(([k,l,ty,rq,op])=>{const v=row?row[k]:(ty==='bool'?true:'');let i;
+  if(ty==='select'||ty==='petugas'){const o=ty==='petugas'?pOpts():(typeof op==='function'?op():op);i=`<select name="${k}">${o.map(([a,b])=>`<option value="${esc(a)}"${String(a)===String(v)?' selected':''}>${esc(b)}</option>`).join('')}</select>`}
+  else if(ty==='bool')i=`<select name="${k}"><option value="1"${v?' selected':''}>Ya</option><option value="0"${v?'':' selected'}>Tidak</option></select>`;
+  else i=`<input name="${k}" type="${ty}" value="${esc(v)}">`;
+  return `<label>${l}${rq?' *':''}${i}</label>`}).join('');
+ const el=document.createElement('div');el.className='ov';
+ el.innerHTML=`<div class="md"><h3>${esc(title)}</h3>${h}<div class="rw"><button class="bt ol" data-m="x">Batal</button><button class="bt" data-m="ok">Simpan</button></div></div>`;
+ $('#app').appendChild(el);
+ el.addEventListener('click',async e=>{e.stopPropagation();const a=e.target.dataset.m;if(a==='x'||e.target===el)return el.remove();if(a!=='ok')return;
+  const o={};
+  for(const [k,l,ty,rq] of F){const v=el.querySelector(`[name="${k}"]`).value;if(rq&&!v)return toast(l+' wajib diisi','err');o[k]=ty==='bool'?v==='1':ty==='number'?(v===''?null:Number(v)):(v===''&&ty==='date'?null:v)}
+  try{await save(o);el.remove();await refresh();toast('Tersimpan')}catch(err){toast(err.message||'Gagal menyimpan','err')}});
+}
+function openCrud(t,row){
+ const own=S.role==='user'&&t==='ketersediaan';
+ openForm((row?'Ubah ':'Tambah ')+CFG[t].t,CFG[t].f,row,o=>{
+  if(own)o.petugas_id=S.user.id;
+  if(SEQ[t])o[SEQ[t]]=seq(t,o.tanggal);
+  return row?db.upd(t,row.id,o):db.add(t,o)});
+}
+function tbl(t,rows,act=true){const C=CFG[t];
+ if(!rows.length)return '<div class="em">Belum ada data</div>';
+ rows=[...rows].sort((a,b)=>(a.tanggal||a.nama||'').localeCompare(b.tanggal||b.nama||''));
+ return `<div class="tw"><table class="tb"><tr>${C.c.map(c=>`<th>${c[1]}</th>`).join('')}${act?'<th></th>':''}</tr>${rows.map(r=>`<tr>${C.c.map(([k,,f])=>`<td>${esc(f?f(r[k],r):r[k])}</td>`).join('')}${act?`<td class="ac"><button class="ic" data-a="edit" data-t="${t}" data-id="${r.id}">✏️</button><button class="ic" data-a="del" data-t="${t}" data-id="${r.id}">🗑️</button></td>`:''}</tr>`).join('')}</table></div>`}
+const vCrud=(t,rows)=>`<div class="cd"><div class="hd"><h3>${CFG[t].t}</h3><div>${S.role==='admin'&&IMP[t]?`<button class="bt ol" data-a="imp" data-t="${t}">⬆️ Impor CSV</button> `:''}<button class="bt" data-a="add" data-t="${t}">+ Tambah</button></div></div>${tbl(t,rows||S.d[t])}</div>`;
+
+// ===== TAMPILAN =====
+const vNotif=adm=>`<div class="cd"><div class="hd"><h3>Notifikasi</h3>${adm?'<button class="bt ol" data-a="add" data-t="notifikasi">+ Tambah</button>':''}</div>${S.d.notifikasi.length?[...S.d.notifikasi].reverse().map(n=>`<div class="li"><div><b>${esc(n.judul)}</b><br><small>${esc(n.isi)} ${n.tanggal?'· '+esc(tgl(n.tanggal)):''}</small></div>${adm?`<button class="ic" data-a="del" data-t="notifikasi" data-id="${n.id}">🗑️</button>`:''}</div>`).join(''):'<div class="em">Belum ada notifikasi</div>'}</div>`;
+const upList=rows=>rows.length?rows.map(r=>`<div class="li"><div><b>${LBL[r.t]}</b> · ${esc(tgl(r.tanggal))}<br><small>${esc(pName(r.petugas_id))}${r.tema?' · '+esc(r.tema):''}${r.sesi?' · '+esc(r.sesi):''}</small></div></div>`).join(''):'<div class="em">Belum ada jadwal mendatang</div>';
+const allSched=(f=()=>true)=>{const a=[];for(const t in SEQ)S.d[t].filter(f).forEach(r=>a.push({t,...r}));return a.sort((x,y)=>x.tanggal.localeCompare(y.tanggal))};
+
+function vDash(){const p=cfgP(),d=S.d,n=+p.jumlah_hari||0,st=p.tanggal_mulai,td=today();
+ const nj=st&&n?seq('jadwal_khutbah',addDays(st,n-1)):0;
+ const Q=[['🏫','Petugas aktif',d.petugas.filter(x=>x.aktif).length,'#F28B82'],['🕌','Jadwal Imam',d.jadwal_imam.length+'/'+n,'#5B4A9B'],['🎙️','Jadwal Kultum',d.jadwal_kultum.length+'/'+n,'#F6B800'],['📖','Jadwal Khutbah',d.jadwal_khutbah.length+'/'+nj,'#2FB45A']];
+ let cal='<div class="em">Atur tanggal Ramadhan di menu Pengaturan</div>';
+ if(st&&n){const off=dObj(st).getDay();cal='<div class="cal">'+['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(h=>`<b>${h}</b>`).join('')+'<i></i>'.repeat(off);
+  for(let i=0;i<n;i++){const x=addDays(st,i);const dots=[d.jadwal_imam.some(r=>r.tanggal===x)&&'#2FB45A',d.jadwal_kultum.some(r=>r.tanggal===x)&&'#F6B800',d.jadwal_khutbah.some(r=>r.tanggal===x)&&'#5B4A9B'].filter(Boolean).map(c=>`<s style="background:${c}"></s>`).join('');
+   cal+=`<div class="cc${x===td?' td':''}"><span>${i+1}</span><em>${dObj(x).getDate()}/${dObj(x).getMonth()+1}</em><div>${dots}</div></div>`}
+  cal+='</div><div class="lgd"><span>🟢 Imam</span><span>🟡 Kultum</span><span>🟣 Khutbah</span></div>'}
+ return `<div class="g4">${Q.map(q=>`<div class="cd"><div class="ib" style="background:${q[3]}22">${q[0]}</div><div><small>${q[1]}</small><b>${q[2]}</b></div></div>`).join('')}</div>
+ <div class="g2"><div><div class="cd"><h3 style="margin-bottom:12px">Kalender Ramadhan ${esc(p.tahun_hijriah||'')} H</h3>${cal}</div></div>
+ <div><div class="cd"><h3 style="margin-bottom:8px">Jadwal Terdekat</h3>${upList(allSched(r=>r.tanggal>=td).slice(0,5))}</div>${vNotif(1)}</div></div>`}
+
+function vSet(){const p=cfgP();return `<div class="cd" style="max-width:520px"><h3 style="margin-bottom:12px">Pengaturan Ramadhan</h3>
+ <label>Nama masjid<input id="s1" value="${esc(p.nama_masjid)}"></label>
+ <label>Tahun Hijriah<input id="s2" type="number" value="${esc(p.tahun_hijriah)}"></label>
+ <label>Tanggal 1 Ramadhan<input id="s3" type="date" value="${esc(p.tanggal_mulai)}"></label>
+ <label>Jumlah hari<input id="s4" type="number" min="29" max="30" value="${esc(p.jumlah_hari||30)}"></label>
+ <button class="bt" data-a="savep">Simpan</button></div>`}
+
+const vGen=()=>`<div class="cd" style="max-width:520px"><h3>Generator Jadwal Otomatis</h3><p class="mu" style="margin-top:6px">Jadwal diisi bergilir secara adil sesuai peran petugas dan melewati tanggal berhalangan.</p>
+ <div class="ck">${Object.keys(SEQ).map(t=>`<label><input type="checkbox" class="gt" value="${t}" checked> ${LBL[t]}</label>`).join('')}<label><input type="checkbox" id="gover"> Timpa jadwal yang sudah ada</label></div>
+ <label>Sesi imam<input id="gsesi" value="Tarawih"></label><button class="bt" data-a="gen">✨ Buat Jadwal</button></div>`;
+
+function rekap(){const p=cfgP();if(!p.tanggal_mulai)return [];const rows=[];
+ for(let i=0;i<(+p.jumlah_hari||0);i++){const d=addDays(p.tanggal_mulai,i);
+  const im=S.d.jadwal_imam.filter(x=>x.tanggal===d),ku=S.d.jadwal_kultum.find(x=>x.tanggal===d),kh=S.d.jadwal_khutbah.find(x=>x.tanggal===d);
+  rows.push([tgl(d),i+1,im.map(x=>pName(x.petugas_id)+(x.sesi?' ('+x.sesi+')':'')).join(', ')||'-',ku?pName(ku.petugas_id)+(ku.tema?' – '+ku.tema:''):'-',kh?pName(kh.petugas_id)+(kh.tema?' – '+kh.tema:''):'-'])}
+ return rows}
+const RH=['Tanggal','Malam ke','Imam','Kultum','Khatib Jumat'];
+const rekapHtml=()=>{const r=rekap();return r.length?`<div class="tw"><table class="tb"><tr>${RH.map(h=>`<th>${h}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`:'<div class="em">Atur tanggal Ramadhan terlebih dahulu</div>'};
+const vCetak=()=>`<div class="cd"><div class="hd noprint"><h3>Cetak / Ekspor Jadwal</h3><div><button class="bt" data-a="print">🖨️ Cetak</button> <button class="bt gr" data-a="csv">⬇️ Unduh CSV</button></div></div><h3 style="text-align:center;margin-bottom:10px">Jadwal Imam, Kultum &amp; Khutbah Ramadhan ${esc(cfgP().tahun_hijriah||'')} H<br><small>${esc(cfgP().nama_masjid||'')}</small></h3>${rekapHtml()}</div>`;
+
+const jInfo=r=>{const j=(S.d[r.jenis]||[]).find(x=>x.id===r.jadwal_id);return (LBL[r.jenis]||'-')+' · '+(j?tgl(j.tanggal):'-')};
+function vTukar(adm){const rows=adm?S.d.tukar_jadwal:S.d.tukar_jadwal.filter(r=>r.pemohon_id===S.user.id);
+ const bd=s=>`<span class="badge ${s==='disetujui'?'ok':s==='ditolak'?'no':''}">${esc(s)}</span>`;
+ return `<div class="cd"><div class="hd"><h3>${adm?'Pengajuan Tukar Jadwal':'Tukar Jadwal Saya'}</h3>${adm?'':'<button class="bt" data-a="tk">+ Ajukan</button>'}</div>
+ ${rows.length?`<div class="tw"><table class="tb"><tr><th>Jadwal</th><th>Pemohon</th><th>Pengganti</th><th>Alasan</th><th>Status</th><th></th></tr>${rows.map(r=>`<tr><td>${esc(jInfo(r))}</td><td>${esc(pName(r.pemohon_id))}</td><td>${esc(pName(r.pengganti_id))}</td><td>${esc(r.alasan)}</td><td>${bd(r.status)}</td><td class="ac">${r.status==='menunggu'?(adm?`<button class="bt gr" data-a="appr" data-id="${r.id}">Setujui</button> <button class="bt rd" data-a="rej" data-id="${r.id}">Tolak</button>`:`<button class="ic" data-a="del" data-t="tukar_jadwal" data-id="${r.id}">🗑️</button>`):''}</td></tr>`).join('')}</table></div>`:'<div class="em">Belum ada pengajuan</div>'}</div>`}
+
+function vUHome(){const me=S.user.id,up=allSched(r=>r.petugas_id===me&&r.tanggal>=today()),nx=up[0];
+ const hk=nx?(diff(today(),nx.tanggal)===0?'Hari ini':'H-'+diff(today(),nx.tanggal)):'';
+ return `<div class="cd hero"><small style="color:#ddd">Tugas berikutnya</small>${nx?`<h2>${hk}</h2><p>${LBL[nx.t]} · ${esc(tgl(nx.tanggal))}${nx.tema?' · '+esc(nx.tema):''}</p>`:'<h2>Belum ada jadwal</h2><p>Jadwal tugas Anda akan tampil di sini.</p>'}</div>
+ <div class="g2"><div class="cd"><h3 style="margin-bottom:8px">Jadwal Tugas Saya</h3>${upList(up)}</div>${vNotif(0)}</div>`}
+const vUJ=()=>`<div class="cd"><h3 style="margin-bottom:10px">Jadwal Lengkap Ramadhan</h3>${rekapHtml()}</div>`;
+const vProf=()=>`<div class="cd" style="max-width:520px"><h3 style="margin-bottom:12px">Profil Saya</h3><label>Nama<input id="f1" value="${esc(S.user.nama)}"></label><label>No. HP<input id="f2" value="${esc(S.user.no_hp)}"></label><label>Password baru<input id="f3" type="password" placeholder="Kosongkan jika tidak diubah"></label><button class="bt" data-a="prof">Simpan</button></div>`;
+
+function content(){
+ const V={dashboard:vDash,petugas:()=>vCrud('petugas'),pengaturan:vSet,jadwal_imam:()=>vCrud('jadwal_imam'),jadwal_kultum:()=>vCrud('jadwal_kultum'),jadwal_khutbah:()=>vCrud('jadwal_khutbah'),generator:vGen,cetak:vCetak,tukar:()=>vTukar(1),
+  u_home:vUHome,u_jadwal:vUJ,u_avail:()=>vCrud('ketersediaan',S.d.ketersediaan.filter(r=>r.petugas_id===S.user.id)),u_tukar:()=>vTukar(0),u_profil:vProf};
+ $('#ct').innerHTML=V[S.view]();
+ document.querySelectorAll('[data-v]').forEach(a=>{if(a.dataset.a==='nav')a.classList.toggle('on',a.dataset.v===S.view)});
+}
+function shell(){const nav=S.role==='admin'?NA:NU,nm=S.role==='admin'?'Admin':S.user.nama;
+ $('#app').innerHTML=`${IS_PREVIEW?'<div class="pv">Mode Preview Aktif</div>':''}<aside class="sb"><div class="lg">🕌 <b>Jadwal Ramadhan</b></div>${nav.map(n=>`<a data-a="nav" data-v="${n[0]}">${n[2]} ${n[1]}</a>`).join('')}<a class="lo" data-a="logout">🚪 Keluar</a></aside>
+ <div class="mn"><header class="top"><span>Selamat datang, <b>${esc(nm)}</b></span><span class="av">${esc(nm[0])}</span></header><main class="ct" id="ct"></main></div>
+ <nav class="bn">${nav.map(n=>`<a data-a="nav" data-v="${n[0]}"><span>${n[2]}</span>${n[1]}</a>`).join('')}<a data-a="logout"><span>🚪</span>Keluar</a></nav>`;
+ content();}
+function loginView(){
+ $('#app').innerHTML=`${IS_PREVIEW?'<div class="pv">Mode Preview Aktif</div>':''}<div class="lgw"><div class="cd gl"><div class="lgo">🕌</div><h2>Jadwal Ramadhan</h2><p class="mu">Khutbah · Imam · Kultum</p>
+ <div class="tabs"><button class="on" data-a="tab" data-v="a">Admin</button><button data-a="tab" data-v="u">Petugas</button></div>
+ <input id="l1" placeholder="Email admin"><input id="l2" type="password" placeholder="Password"><button class="bt" data-a="login">Masuk</button>
+ ${IS_PREVIEW?'<div class="qk"><button class="bt ol" data-a="quick" data-v="a">⚡ Quick Login Admin</button><button class="bt ol" data-a="quick" data-v="u">⚡ Quick Login Petugas</button></div>':''}</div></div>`}
+
+// ===== IMPOR FILE CSV =====
+const IMP={petugas:['nama','username','password','peran','no_hp','aktif'],jadwal_imam:['tanggal','sesi','petugas','catatan'],jadwal_kultum:['tanggal','petugas','tema'],jadwal_khutbah:['tanggal','petugas','tema']};
+const SAMPLE={petugas:'Ust. Contoh,contoh,123,semua,08123456789,ya',jadwal_imam:'2027-02-08,Tarawih,contoh,',jadwal_kultum:'2027-02-09,contoh,Sabar di Bulan Ramadhan',jadwal_khutbah:'2027-02-12,contoh,Persiapan Menyambut Lailatul Qadar'};
+function dl(text,name){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function parseCSV(txt){
+ txt=txt.replace(/^\ufeff/,'');const first=txt.split(/\r?\n/)[0]||'';const sep=first.split(';').length>first.split(',').length?';':',';
+ const rows=[];let r=[],c='',q=false;
+ for(let i=0;i<txt.length;i++){const ch=txt[i];
+  if(q){if(ch==='"'){if(txt[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;
+  else if(ch===sep){r.push(c);c=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&txt[i+1]==='\n')i++;r.push(c);c='';rows.push(r);r=[]}
+  else c+=ch}
+ if(c!==''||r.length){r.push(c);rows.push(r)}
+ return rows.filter(x=>x.some(v=>v.trim()!==''));
+}
+const normDate=s=>{s=(s||'').trim();let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return m[1]+'-'+pad(m[2])+'-'+pad(m[3]);m=s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);return m?m[3]+'-'+pad(m[2])+'-'+pad(m[1]):null};
+async function doImport(t,file){
+ const rows=parseCSV(await file.text());
+ if(rows.length<2)throw new Error('File kosong atau tidak ada baris data');
+ const H=rows[0].map(h=>h.trim().toLowerCase());
+ const miss=IMP[t].filter(k=>['nama','username','password','tanggal','petugas'].includes(k)&&!H.includes(k));
+ if(miss.length)throw new Error('Kolom wajib tidak ada: '+miss.join(', '));
+ if(t!=='petugas'&&!cfgP().tanggal_mulai)throw new Error('Isi Pengaturan Ramadhan dahulu');
+ const out=[],err=[],seen=new Set(S.d.petugas.map(p=>p.username.toLowerCase())),keys=new Set(S.d[t].map(x=>x.tanggal+'|'+x.petugas_id));
+ rows.slice(1).forEach((r,i)=>{const o={};H.forEach((h,j)=>{o[h]=(r[j]||'').trim()});const ln='Baris '+(i+2)+': ';
+  if(t==='petugas'){
+   if(!o.nama||!o.username||!o.password)return err.push(ln+'nama/username/password kosong');
+   if(seen.has(o.username.toLowerCase()))return err.push(ln+'username "'+o.username+'" sudah ada');
+   const pr=(o.peran||'semua').toLowerCase();if(!['imam','khatib','penceramah','semua'].includes(pr))return err.push(ln+'peran tidak valid');
+   seen.add(o.username.toLowerCase());
+   out.push({nama:o.nama,username:o.username,password:o.password,peran:pr,no_hp:o.no_hp||null,aktif:!['tidak','0','false','no'].includes((o.aktif||'ya').toLowerCase())});return}
+  const tg=normDate(o.tanggal);if(!tg)return err.push(ln+'format tanggal salah (gunakan YYYY-MM-DD atau DD/MM/YYYY)');
+  if(t==='jadwal_khutbah'&&dObj(tg).getDay()!==5)return err.push(ln+'tanggal bukan hari Jumat');
+  const pn=(o.petugas||'').toLowerCase(),p=S.d.petugas.find(x=>x.username.toLowerCase()===pn||x.nama.toLowerCase()===pn);
+  if(!p)return err.push(ln+'petugas "'+o.petugas+'" tidak ditemukan');
+  if(keys.has(tg+'|'+p.id))return err.push(ln+'jadwal sama sudah ada');
+  keys.add(tg+'|'+p.id);
+  const row={tanggal:tg,petugas_id:p.id,[SEQ[t]]:seq(t,tg)};
+  if(t==='jadwal_imam'){row.sesi=o.sesi||'Tarawih';row.catatan=o.catatan||null}else row.tema=o.tema||null;
+  out.push(row)});
+ if(out.length)await db.addMany(t,out);
+ await refresh();return {ok:out.length,err};
+}
+function openImport(t){
+ const el=document.createElement('div');el.className='ov';
+ el.innerHTML=`<div class="md"><h3>Impor ${esc(CFG[t].t)} dari CSV</h3><p class="mu" style="margin-bottom:10px">Kolom: <b>${IMP[t].join(', ')}</b>. Baris pertama harus berisi nama kolom. Dari Excel/Google Sheets, simpan sebagai .csv.${t==='petugas'?'':' Kolom <b>petugas</b> diisi username atau nama petugas yang sudah terdaftar.'}</p><label>File CSV<input type="file" id="imf" accept=".csv,.txt,text/csv"></label><div id="imr" class="mu" style="margin-bottom:8px"></div><div class="rw"><button class="bt ol" data-m="tp">Template</button><button class="bt ol" data-m="x">Tutup</button><button class="bt" data-m="ok">Impor</button></div></div>`;
+ $('#app').appendChild(el);
+ el.addEventListener('click',async e=>{e.stopPropagation();const a=e.target.dataset.m;
+  if(a==='x'||e.target===el)return el.remove();
+  if(a==='tp')return dl(IMP[t].join(',')+'\n'+SAMPLE[t],'template-'+t+'.csv');
+  if(a!=='ok')return;
+  const f=$('#imf',el).files[0];if(!f)return toast('Pilih file CSV dahulu','err');
+  try{const r=await doImport(t,f);$('#imr',el).innerHTML=`<b style="color:#1f8a44">${r.ok} baris berhasil diimpor</b>${r.err.length?`<br><b style="color:#c0504a">${r.err.length} baris dilewati:</b><br>`+r.err.slice(0,8).map(esc).join('<br>')+(r.err.length>8?'<br>…':''):''}`;if(r.ok)toast(r.ok+' data diimpor')}catch(err){toast(err.message||'Gagal impor','err')}});
+}
+
+// ===== DATA & AKSI =====
+async function refresh(){const r=await Promise.all(TABLES.map(n=>db.list(n)));TABLES.forEach((n,i)=>S.d[n]=r[i]);if($('#ct'))content()}
+async function enter(role,u){S.role=role;S.user=u||null;S.view=role==='admin'?'dashboard':'u_home';if(u)ls('jk_uid',u.id);
+ $('#app').innerHTML='<div class="em" style="margin:auto">Memuat data…</div>';
+ try{await refresh();shell()}catch(e){console.error(e);loginView();toast('Gagal memuat data: '+(e.message||e),'err')}}
+async function gen(){
+ const types=[...document.querySelectorAll('.gt:checked')].map(x=>x.value),over=$('#gover').checked,sesi=$('#gsesi').value||'Tarawih',p=cfgP();
+ if(!p.tanggal_mulai)return toast('Isi Pengaturan Ramadhan dahulu','err');
+ if(!types.length)return toast('Pilih minimal satu jenis jadwal','err');
+ let n=0;
+ for(const t of types){
+  const pool=S.d.petugas.filter(x=>x.aktif&&(x.peran===ROLE[t]||x.peran==='semua'));
+  if(!pool.length){toast('Tidak ada petugas aktif untuk peran '+ROLE[t],'err');continue}
+  const cnt={};pool.forEach(x=>cnt[x.id]=S.d[t].filter(r=>r.petugas_id===x.id).length);
+  for(let i=0;i<(+p.jumlah_hari||30);i++){
+   const tg=addDays(p.tanggal_mulai,i);if(t==='jadwal_khutbah'&&dObj(tg).getDay()!==5)continue;
+   const ex=S.d[t].filter(r=>r.tanggal===tg);if(ex.length&&!over)continue;
+   for(const r of ex){await db.del(t,r.id);if(cnt[r.petugas_id]!==undefined)cnt[r.petugas_id]--}
+   const ok=pool.filter(x=>!S.d.ketersediaan.some(k=>k.petugas_id===x.id&&k.tanggal===tg));if(!ok.length)continue;
+   ok.sort((a,b)=>cnt[a.id]-cnt[b.id]);const pk=ok[0];cnt[pk.id]++;
+   const row={tanggal:tg,petugas_id:pk.id,[SEQ[t]]:seq(t,tg)};if(t==='jadwal_imam')row.sesi=sesi;
+   await db.add(t,row);n++}
+ }
+ await refresh();toast(n+' jadwal berhasil dibuat');
+}
+const ACT={
+ nav:(t,id,v)=>{S.view=v;content()},
+ add:t=>openCrud(t),
+ imp:t=>openImport(t),
+ edit:(t,id)=>openCrud(t,S.d[t].find(r=>r.id===id)),
+ del:async(t,id)=>{if(confirm('Hapus data ini?')){await db.del(t,id);await refresh();toast('Data dihapus')}},
+ tab:(t,id,v,b)=>{S.tab=v;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$('#l1').placeholder=v==='a'?'Email admin':'Username'},
+ quick:async(t,id,v)=>{if(v==='a')await enter('admin');else await enter('user',mem.petugas[0])},
+ login:async()=>{const a=$('#l1').value.trim(),p=$('#l2').value;if(!a||!p)return toast('Lengkapi email/username dan password','err');
+  if(S.tab==='a'){if(!IS_PREVIEW){const {error}=await sb.auth.signInWithPassword({email:a,password:p});if(error)return toast('Login gagal: '+error.message,'err')}return enter('admin')}
+  let u;if(IS_PREVIEW)u=mem.petugas.find(x=>x.username===a&&x.password===p&&x.aktif);
+  else{const {data,error}=await sb.from('petugas').select('*').eq('username',a).eq('password',p).eq('aktif',true).maybeSingle();if(error)throw error;u=data}
+  if(!u)return toast('Username atau password salah','err');enter('user',u)},
+ logout:async()=>{if(!IS_PREVIEW&&S.role==='admin'){try{await sb.auth.signOut()}catch(e){}}ls('jk_uid',null);S={role:null,user:null,view:'',tab:'a',d:{}};loginView()},
+ savep:async()=>{const o={nama_masjid:$('#s1').value,tahun_hijriah:+$('#s2').value||null,tanggal_mulai:$('#s3').value,jumlah_hari:+$('#s4').value};
+  if(!o.tanggal_mulai||!o.jumlah_hari)return toast('Tanggal mulai dan jumlah hari wajib diisi','err');
+  const p=S.d.pengaturan[0];if(p)await db.upd('pengaturan',p.id,o);else await db.add('pengaturan',o);await refresh();toast('Pengaturan tersimpan')},
+ gen,
+ print:()=>window.print(),
+ csv:()=>{const q=c=>'"'+String(c).replace(/"/g,'""')+'"';const t='\ufeff'+[RH,...rekap()].map(r=>r.map(q).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='jadwal-ramadhan.csv';document.body.appendChild(a);a.click();a.remove()},
+ appr:async(t,id)=>{const r=S.d.tukar_jadwal.find(x=>x.id===id),j=(S.d[r.jenis]||[]).find(x=>x.id===r.jadwal_id);if(!j)return toast('Jadwal asal tidak ditemukan','err');
+  await db.upd(r.jenis,j.id,{petugas_id:r.pengganti_id});await db.upd('tukar_jadwal',id,{status:'disetujui'});await refresh();toast('Pengajuan disetujui, jadwal diperbarui')},
+ rej:async(t,id)=>{await db.upd('tukar_jadwal',id,{status:'ditolak'});await refresh();toast('Pengajuan ditolak')},
+ tk:()=>{const mine=allSched(r=>r.petugas_id===S.user.id&&r.tanggal>=today()).map(r=>[r.t+':'+r.id,LBL[r.t]+' · '+tgl(r.tanggal)]);
+  if(!mine.length)return toast('Tidak ada jadwal mendatang untuk ditukar','err');
+  const oth=S.d.petugas.filter(p=>p.aktif&&p.id!==S.user.id).map(p=>[p.id,p.nama]);if(!oth.length)return toast('Belum ada petugas pengganti','err');
+  openForm('Ajukan Tukar Jadwal',[['ref','Jadwal saya','select',1,mine],['pengganti_id','Pengganti','select',1,oth],['alasan','Alasan','text']],null,o=>{const [jenis,jid]=o.ref.split(':');return db.add('tukar_jadwal',{jenis,jadwal_id:jid,pemohon_id:S.user.id,pengganti_id:o.pengganti_id,alasan:o.alasan,status:'menunggu'})})},
+ prof:async()=>{const o={nama:$('#f1').value.trim(),no_hp:$('#f2').value.trim()},pw=$('#f3').value;if(!o.nama)return toast('Nama wajib diisi','err');if(pw)o.password=pw;
+  await db.upd('petugas',S.user.id,o);Object.assign(S.user,o);await refresh();toast('Profil diperbarui')}
+};
+$('#app').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const {a,t,id,v}=b.dataset;try{await (ACT[a]&&ACT[a](t,id,v,b))}catch(err){console.error(err);toast(err.message||'Terjadi kesalahan','err')}});
+
+// ===== PWA (1 FILE) & INISIALISASI =====
+function injectPWA(){
+ const icon='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#5B4A9B"/><text x="50" y="68" font-size="56" text-anchor="middle">🕌</text></svg>');
+ const m={name:'Jadwal Ramadhan',short_name:'Ramadhan',start_url:'.',display:'standalone',background_color:'#E9E6F5',theme_color:'#5B4A9B',icons:[{src:icon,sizes:'any',type:'image/svg+xml'}]};
+ const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
+ const f=document.createElement('link');f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap';document.head.appendChild(f);
+ if('serviceWorker' in navigator){try{
+  const sw="self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{});";
+  navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw],{type:'text/javascript'}))).catch(()=>{})}catch(e){}}
+}
+(async()=>{
+ injectPWA();
+ if(!IS_PREVIEW){
+  try{
+   const m=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+   sb=m.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+   const {data}=await sb.auth.getSession();if(data&&data.session)return enter('admin');
+   const id=ls('jk_uid');if(id){const {data:u}=await sb.from('petugas').select('*').eq('id',id).eq('aktif',true).maybeSingle();if(u)return enter('user',u)}
+  }catch(e){console.error(e)}
+ }
+ loginView();
+})();
+</script>
